@@ -1,0 +1,2 @@
+import Link from 'next/link'
+export default function NotFound() { return <section className="content-section"><div className="container auth-card"><p className="eyebrow">ERRO 404</p><h1 style={{fontFamily:'var(--font-fraunces)',fontSize:'48px'}}>Página não encontrada.</h1><p>O conteúdo que você procura não está disponível neste scaffold.</p><Link href="/" className="button">Voltar ao início</Link></div></section> }
