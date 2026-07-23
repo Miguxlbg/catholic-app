@@ -27,7 +27,11 @@ npm start
 - `/catecismo`: busca por número, seção ou palavra-chave.
 - `/catecismo/[numero]`: leitura de um parágrafo demonstrativo.
 - `/treino`: desafio reformulável, resposta livre, pontuação e feedback.
-- `/perfil` e `/login`: stubs prontos para Supabase Auth, com aviso claro de modo demo.
+- `/perfil` e `/login`: autenticação por e-mail/senha do Supabase e painel com contagens reais, preservando o estado de visitante quando não há sessão.
+- Progresso de leitura é salvo para usuários autenticados; sem sessão, o leitor continua inteiramente navegável.
+- A busca do Catecismo usa o índice `tsvector` do Supabase quando a base está configurada e mantém busca local no modo demo.
+- Scripts de importação para Ave Maria, ACF, PDF local do Catecismo e o texto oficial em português da Santa Sé.
+- Catálogo pesquisável de fontes apologéticas com download de metadados em `/downloads/catalogo-fontes-apologetica.json`.
 - `/api/debate`: Gemini opcional e fallback local determinístico.
 
 ## O que é mock
@@ -71,13 +75,49 @@ Copie `.env.example` para `.env.local` somente quando tiver credenciais:
 NEXT_PUBLIC_SUPABASE_URL=
 NEXT_PUBLIC_SUPABASE_ANON_KEY=
 GEMINI_API_KEY=
+SUPABASE_SERVICE_ROLE_KEY= # somente no terminal de importação; nunca no browser
 ```
+
+### Importação de dados licenciados
+
+1. Crie o projeto no Supabase, execute `schema.sql` no SQL Editor e configure as três variáveis públicas/Gemini acima.
+2. No terminal, exporte `SUPABASE_URL` e `SUPABASE_SERVICE_ROLE_KEY` (a chave de serviço é usada apenas pelos scripts):
+
+```bash
+# Baixam as fontes públicas configuradas quando nenhum arquivo local é informado.
+npm run import:ave-maria
+npm run import:acf
+
+# Alternativa local, caso você possua um PDF autorizado.
+npm run import:catechism -- /caminho/Catecismo.pdf
+
+# Fonte oficial online em português da Santa Sé — primeiro valide, depois importe.
+npm run import:catechism:vatican -- --dry-run
+npm run import:catechism:vatican -- --accept-vatican-terms
+
+# Um resultado incompleto é bloqueado por padrão. Esta exceção exige revisão editorial.
+npm run import:catechism:vatican -- --accept-vatican-terms --allow-incomplete
+
+# Gera um pacote de metadados públicos a partir do Supabase.
+npm run export:data
+
+# Só inclua textos quando possuir direitos explícitos de redistribuição.
+npm run export:data -- --include-text --confirm-rights
+```
+
+Os importadores fazem *upsert*, portanto podem ser repetidos. O importador local do Catecismo aborta se localizar menos de 2.800 parágrafos e imprime uma amostra de 20 números para conferência manual no PDF. O importador da Santa Sé baixa a página índice oficial, descobre as páginas de conteúdo, valida a faixa de parágrafos e não grava nada no modo `--dry-run`. A importação online bloqueia automaticamente qualquer extração incompleta; use `--allow-incomplete` somente depois de uma revisão editorial documentada das lacunas. O exportador gera apenas metadados por padrão e bloqueia textos bíblicos/catequéticos sem `--confirm-rights`. Revise os termos de uso, o formato dos JSONs e o resumo no terminal antes de qualquer publicação.
+
+> **Licença Ave Maria:** a tradução é comercial (Editora Ave Maria). Este projeto a trata exclusivamente como material de demonstração pessoal. Não publique, redistribua ou monetize o texto sem a licença expressa do titular.
+
+### Fontes apologéticas pesquisadas
+
+A seção **Apologética** inclui uma curadoria de links para o Catecismo e Compêndio oficiais da Santa Sé, documentos do Concílio Vaticano II, Catholic Answers, New Advent (Enciclopédia, Padres e Suma), Lírio Católico, O Fiel Católico, Called to Communion, Padre Paulo Ricardo e conjuntos técnicos bíblicos. O botão **Baixar catálogo** entrega os metadados em JSON para pesquisa offline. O download contém links e temas — não copia artigos, livros, PDFs ou traduções protegidos. Cada referência deve ser lida no original e usada conforme sua licença, atribuição e contexto editorial.
 
 ## Integração já preparada vs. próxima etapa
 
-**Já integrado:** client Supabase condicional, adaptador central de dados, API de avaliação Gemini condicional, schema SQL e estados demonstrativos.
+**Já integrado:** client Supabase condicional, adaptador central de dados com normalização relacional, busca FTS do Catecismo, login/cadastro por e-mail, progresso de leitura autenticado, API de avaliação Gemini condicional, schema SQL e estados demonstrativos.
 
-**Ainda não ativado:** sessão real de usuário, gravação de favoritos/progresso/treinos e importação de conteúdo bíblico/Catecismo licenciado. Essas funções dependem de um projeto Supabase e de conteúdo com licença apropriada.
+**Depende de insumos externos:** criar o projeto Supabase e executar o schema, fornecer as credenciais, importar os JSONs revisados e fornecer/revisar as 13 respostas apologéticas restantes. O PDF não é mais obrigatório: há um importador validável a partir do texto oficial online da Santa Sé. Textos protegidos e conteúdo doutrinário ainda exigem confirmação de direitos e revisão editorial antes da publicação.
 
 ## Publicação na Vercel
 
@@ -97,11 +137,11 @@ GEMINI_API_KEY=
 
 ## Próximos passos recomendados
 
-1. Criar o projeto Supabase e executar `schema.sql`.
-2. Implementar mapeamento completo das respostas relacionais em `lib/data-source.ts`.
-3. Ativar login, favoritos, progresso e persistência das sessões.
-4. Inserir conteúdo licenciado ou em domínio público com revisão jurídica e teológica.
-5. Adicionar testes unitários e E2E.
+1. Criar o projeto Supabase, executar `schema.sql` e entregar as credenciais para validação do caminho real.
+2. Executar a validação online do Catecismo e revisar qualquer lacuna reportada antes do upload; o PDF é apenas uma alternativa local autorizada.
+3. Fornecer e revisar os argumentos das 13 objeções restantes antes de inseri-los como conteúdo validado.
+4. Adicionar favoritos e persistência do treino depois que houver objeções reais no banco para validar ponta a ponta.
+5. Adicionar testes unitários e E2E com uma instância Supabase de teste.
 
 ## Status
 

@@ -6,7 +6,12 @@
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
-    "lint": "next lint"
+    "lint": "next lint",
+    "import:ave-maria": "node scripts/import-ave-maria.js",
+    "import:acf": "node scripts/import-acf.js",
+    "import:catechism": "node scripts/import-catechism.js",
+    "import:catechism:vatican": "node scripts/import-catechism-vatican.js",
+    "export:data": "node scripts/export-public-data.js"
   },
   "dependencies": {
     "@supabase/supabase-js": "^2.49.4",
