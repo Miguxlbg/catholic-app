@@ -1,0 +1,26 @@
+{
+  "title": "CATHOLIC — Catálogo de fontes apologéticas",
+  "generated_at": "2026-07-21",
+  "scope": "Metadados e links de pesquisa. Este arquivo não redistribui textos, Bíblias, PDFs ou artigos de terceiros.",
+  "usage": "Confirme licença, atribuição e contexto editorial em cada fonte antes de publicação ou importação.",
+  "sources": [
+    {"name":"Catecismo da Igreja Católica — texto em português","url":"https://www.vatican.va/archive/catechism_po/index_new/prima-pagina-cic_po.html","language":"pt-BR","topics":["Catecismo","doutrina","sacramentos","oração"]},
+    {"name":"Compêndio do Catecismo da Igreja Católica","url":"https://www.vatican.va/archive/compendium_ccc/documents/archive_2005_compendium-ccc_po.html","language":"pt-BR","topics":["Catecismo","síntese","formação","doutrina"]},
+    {"name":"Documentos do Concílio Vaticano II","url":"https://www.vatican.va/archive/hist_councils/ii_vatican_council/index_po.htm","language":"pt-BR","topics":["Vaticano II","revelação","Igreja","liturgia","ecumenismo"]},
+    {"name":"Catholic Answers","url":"https://www.catholic.com/","language":"en","topics":["Eucaristia","Maria","santos","purgatório","papado","Tradição"]},
+    {"name":"Christ in the Eucharist","url":"https://www.catholic.com/tract/christ-in-the-eucharist","language":"en","topics":["Eucaristia","transubstanciação"]},
+    {"name":"Catholic Encyclopedia","url":"https://www.newadvent.org/cathen/","language":"en","topics":["história","doutrina","papado","purgatório"]},
+    {"name":"Church Fathers","url":"https://www.newadvent.org/fathers/","language":"en","topics":["Padres da Igreja","Eucaristia","sucessão apostólica"]},
+    {"name":"Summa Theologica","url":"https://www.newadvent.org/summa/","language":"en","topics":["teologia","sacramentos","virtudes"]},
+    {"name":"Lírio Católico","url":"https://liriocatolico.com.br/","language":"pt-BR","topics":["purgatório","Eucaristia","papado","Maria","santos"]},
+    {"name":"O Fiel Católico","url":"https://www.ofielcatolico.com.br/","language":"pt-BR","topics":["dogmas","história","objeções"]},
+    {"name":"Called to Communion","url":"https://www.calledtocommunion.com/","language":"en","topics":["Tradição","autoridade","sola Scriptura"]},
+    {"name":"Padre Paulo Ricardo","url":"https://padrepauloricardo.org/","language":"pt-BR","topics":["Tradição","Igreja","formação"]},
+    {"name":"Apologetic Scripture References","url":"https://www.stjosephpc.org/apologetic-scripture-references","language":"en","topics":["Escritura","apologética"]},
+    {"name":"Bíblia ACF JSON","url":"https://github.com/thiagobodruk/biblia/blob/master/json/acf.json","language":"pt-BR","topics":["ACF","dados bíblicos"]},
+    {"name":"Bíblia Ave Maria JSON","url":"https://github.com/fidalgobr/bibliaAveMariaJSON","language":"pt-BR","topics":["Ave Maria","deuterocanônicos","dados bíblicos"]},
+    {"name":"Bible Databases","url":"https://github.com/scrollmapper/bible_databases","language":"en","topics":["dados bíblicos","referências cruzadas"]},
+    {"name":"OpenBible Cross References","url":"https://www.openbible.info/labs/cross-references/","language":"en","topics":["referências cruzadas","dados bíblicos"]},
+    {"name":"Catholicism in JSON","url":"https://github.com/aseemsavio/catholicism-in-json","language":"en","topics":["JSON","Catecismo","direito canónico","liturgia"]}
+  ]
+}
